@@ -13,7 +13,7 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class Customer extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+    /** @use HasFactory<CustomerFactory> */
     use HasFactory, Notifiable;
 
     /**
