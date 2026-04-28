@@ -36,18 +36,31 @@ class DiscountManager
                 return $discounts;
             }, []);
     }
-    
+
     /**
      * Apply the discounts to the order
      */
     public function applyDiscounts(): self
     {
-        $this->order->discounts = $this->applicableDiscounts();
+        $this->order->discounts = [];
 
         foreach ($this->applicableDiscounts() as $discount) {
+            if(!$this->shouldApply($discount)) return $this;
+            
             $this->order = $discount::apply($this->order);
+            $this->order->discounts = [...$this->order->discounts, $discount];
         }
 
         return $this;
     }
+
+    /**
+     * Apply the discounts to the order
+     */
+    public function shouldApply(string $discount): bool
+    {
+        $modifiedOrder = $discount::apply($this->order);
+        return $modifiedOrder->total >= $modifiedOrder->original_price * config('discount.max_percentage');
+    }
+
 }
