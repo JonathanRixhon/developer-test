@@ -1,5 +1,5 @@
 <form action="{{ route('login') }}" method="POST" class="login-form">
-    <h2 class="login-form__title">Order your products here</h2>
+    <h2 class="login-form__title">Login Form</h2>
     @csrf
 
     @error('login')
