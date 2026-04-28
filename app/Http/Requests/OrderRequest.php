@@ -28,7 +28,7 @@ class OrderRequest extends FormRequest
         ];
 
         if (!auth()->check()) {
-            $rules['email'] = 'required|email';
+            $rules['email'] = 'required|email|unique:customers';
         }
 
         return $rules;

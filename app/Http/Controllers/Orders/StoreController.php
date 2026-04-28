@@ -33,6 +33,8 @@ class StoreController extends Controller
         ]);
 
         $order->applyDiscounts()->save();
+
+        return redirect()->route('order.success', ['order' => $order]);
     }
 
     protected function getProducts(OrderRequest $request): Collection

@@ -1,4 +1,4 @@
-<form action="{{ route('order') }}" method="POST" class="order-form">
+<form action="{{ route('order.store') }}" method="POST" class="order-form">
     <h2 class="order-form__title">Order your products here</h2> 
     
     @guest
