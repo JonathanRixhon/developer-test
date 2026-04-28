@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Orders;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\OrderRequest;
+use App\Mail\OrderStored;
 use App\Models\Order;
 use App\Models\Product;
-use App\Services\Discounts\DiscountManager;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class StoreController extends Controller
 {
@@ -33,6 +34,8 @@ class StoreController extends Controller
         ]);
 
         $order->applyDiscounts()->save();
+
+        $this->sendMail($order);
 
         return redirect()->route('order.success', ['order' => $order]);
     }
@@ -60,5 +63,11 @@ class StoreController extends Controller
 
                 return $total;
             }, 0);
+    }
+
+    protected function sendMail(Order $order): void
+    {
+        $contact = new OrderStored($order);
+        Mail::to($order->email)->send($contact);
     }
 }
