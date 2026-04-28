@@ -9,5 +9,5 @@
     <x-field.input type="email" name="email" value="{{ old('email') }}">Email</x-field.input>
     <x-field.input type="password" name="password">Password</x-field.input>
 
-    <button type="submit">Login!</button>
+    <button class="button" type="submit">Login!</button>
 </form>

@@ -5,7 +5,7 @@
         <x-field.input type="email" name="email" value="{{ old('email') }}">Email</x-field.input>
     @endguest
     
-    <fieldset class="order-form__title">
+    <fieldset class="order-form__fieldset">
         <legend class="order-form__subtitle">Product list</legend>
         @foreach ($products as $product)
             <input type="hidden" name="items[{{ $product->id }}][product_id]" value="{{ $product->id }}" />
@@ -22,5 +22,5 @@
 
     @csrf
 
-    <button type="submit">Order!</button>
+    <button class="button" type="submit">Order!</button>
 </form>

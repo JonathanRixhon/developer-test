@@ -1,0 +1,9 @@
+@use '../tools' as *;
+.wrapper {
+    max-width: rem(760);
+    margin: 0 auto;
+
+    @media (max-width: rem(792)) {
+        margin: 0 rem(16) auto;
+    }
+}

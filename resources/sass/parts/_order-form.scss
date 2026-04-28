@@ -1,0 +1,21 @@
+@use "../tools" as *;
+
+.order-form {
+    margin: rem(72) 0 0;
+
+    &__title {
+        font-size: rem(18);
+        font-weight: 700;
+    }
+
+    &__subtitle {
+        font-weight: 700;
+    }
+
+    &__fieldset {
+        margin-top: rem(12);
+        .field:first-of-type {
+            margin-top: 0;
+        }
+    }
+}

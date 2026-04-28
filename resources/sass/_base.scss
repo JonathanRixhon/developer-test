@@ -1,0 +1,22 @@
+@use 'tools' as *;
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+    outline: none;
+    backface-visibility: hidden;
+}
+
+body {
+    //display: flex;
+    //flex-direction: column;
+    //justify-content: center;
+    padding: rem(72) 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: "Open Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+}

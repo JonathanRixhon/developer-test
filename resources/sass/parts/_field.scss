@@ -1,0 +1,26 @@
+@use "../tools" as *;
+
+.field {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: rem(8);
+    
+    &__label {
+        font-size: rem(14);
+        padding-bottom: rem(4);
+    }
+    
+    &__input {
+        font-size: rem(14);
+        border: 1px solid rgba($color: #000000, $alpha: 0.5);
+        padding: rem(4);
+        border-radius: rem(2);
+    }
+
+    &__error {
+        display: block;
+        order: -1;
+        color: red;
+        font-size: rem(12);
+    }
+}

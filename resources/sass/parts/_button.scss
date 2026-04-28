@@ -1,0 +1,11 @@
+@use "../tools" as *;
+
+.button {
+    font-size: rem(14);
+    font-weight: 700;
+    border-radius: rem(2);
+    background-color: black;
+    color: white;
+    padding: rem(4) rem(8);
+    margin-top: rem(12);
+}

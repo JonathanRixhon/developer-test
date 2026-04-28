@@ -1,0 +1,16 @@
+@use "../tools" as *;
+
+@use "../tools" as *;
+
+.logout-form {
+    margin: 0 0 rem(64);
+
+    &__status {
+        font-weight: 700;
+    }
+
+    &__logout {
+        text-decoration: underline;
+        opacity: 0.7;
+    }
+}

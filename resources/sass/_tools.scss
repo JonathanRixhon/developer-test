@@ -1,0 +1,5 @@
+@use "sass:math";
+
+@function rem($goal, $root: 16) {
+    @return math.div($goal, $root) * 1rem;
+}
