@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\OrderRequest;
 use App\Models\Order;
 use App\Models\Product;
+use App\Services\Discounts\DiscountManager;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 class StoreController extends Controller
 {
     public Collection $products;
+
     public array $items;
 
     /**
@@ -21,12 +23,16 @@ class StoreController extends Controller
     {
         $this->products = $this->getProducts($request);
         $this->items = $this->getFormatedItems($request);
+        $total = $this->getTotal();
 
-        $order = Order::create([
+        $order = new Order([
             'customer_id' => Auth::user()?->id,
             'email' => Auth::check() ? null : $request->email,
-            'total' => $this->getTotal(),
+            'original_price' => $total,
+            'total' => $total,
         ]);
+
+        $order->applyDiscounts()->save();
     }
 
     protected function getProducts(OrderRequest $request): Collection
@@ -51,6 +57,6 @@ class StoreController extends Controller
                 $total += $item['product']->price * $item['qty'];
 
                 return $total;
-        }, 0);
+            }, 0);
     }
 }
