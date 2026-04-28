@@ -1,0 +1,28 @@
+@use "../tools" as *;
+
+.order-success {
+    margin: rem(72) 0 0;
+
+    &__title {
+        font-size: rem(18);
+        font-weight: 700;
+    }
+
+    &__info {
+        i {
+            font-style: italic;
+        }
+    }
+
+    &__summary {
+        margin-top: rem(12);
+    }
+
+    &__def-title {
+        font-weight: 600;
+    }
+
+    &__back {
+        margin-top: rem(24);
+    }
+}
