@@ -4,15 +4,53 @@ namespace App\Http\Controllers\Orders;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\OrderRequest;
-use Illuminate\Http\Request;
+use App\Models\Order;
+use App\Models\Product;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class StoreController extends Controller
 {
+    public Collection $products;
+    public array $items;
+
     /**
      * Handle the incoming request.
      */
     public function __invoke(OrderRequest $request)
     {
-        dd($request->all());
+        $this->products = $this->getProducts($request);
+        $this->items = $this->getFormatedItems($request);
+
+        $order = Order::create([
+            'customer_id' => Auth::user()?->id,
+            'email' => Auth::check() ? null : $request->email,
+            'total' => $this->getTotal(),
+        ]);
+    }
+
+    protected function getProducts(OrderRequest $request): Collection
+    {
+        return Product::whereIn('id', array_column($request->items, 'product_id'))->get();
+    }
+
+    protected function getFormatedItems(OrderRequest $request): array
+    {
+        return array_map(function (array $item) {
+            $item['product'] = $this->products->find($item['product_id']);
+
+            return $item;
+        }, $request->items);
+    }
+
+    protected function getTotal(): float
+    {
+        return array_reduce(
+            $this->items,
+            function (float $total, array $item) {
+                $total += $item['product']->price * $item['qty'];
+
+                return $total;
+        }, 0);
     }
 }
