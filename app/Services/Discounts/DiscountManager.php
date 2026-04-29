@@ -44,10 +44,12 @@ class DiscountManager
     {
         $this->order->discounts = [];
 
+        
         foreach ($this->applicableDiscounts() as $discount) {
             if(!$this->shouldApply($discount)) return $this;
             
             $this->order = $discount::apply($this->order);
+
             $this->order->discounts = [...$this->order->discounts, $discount];
         }
 
@@ -59,7 +61,8 @@ class DiscountManager
      */
     public function shouldApply(string $discount): bool
     {
-        $modifiedOrder = $discount::apply($this->order);
+        $cloneOrder = $this->order->replicate();
+        $modifiedOrder = $discount::apply($cloneOrder);
         return $modifiedOrder->total >= $modifiedOrder->original_price * config('discount.max_percentage');
     }
 
