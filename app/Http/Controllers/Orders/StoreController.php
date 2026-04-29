@@ -68,6 +68,6 @@ class StoreController extends Controller
     protected function sendMail(Order $order): void
     {
         $contact = new OrderStored($order);
-        Mail::to($order->email)->send($contact);
+        Mail::to($order->email)->queue($contact);
     }
 }
