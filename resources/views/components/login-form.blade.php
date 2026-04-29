@@ -6,7 +6,7 @@
         <p class="login-form__error">{{ $message }}</p>
     @enderror
 
-    <x-field.input type="email" name="login-email" value="{{ old('email') }}">Email</x-field.input>
+    <x-field.input type="email" name="email" value="{{ old('email') }}">Email</x-field.input>
     <x-field.input type="password" name="password">Password</x-field.input>
 
     <button class="button" type="submit">Login!</button>
