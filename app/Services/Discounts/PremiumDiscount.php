@@ -3,10 +3,13 @@
 namespace App\Services\Discounts;
 
 use App\Models\Order;
+use App\Services\Discounts\Concerns\HasPercentage;
 use Illuminate\Support\Facades\Auth;
 
 class PremiumDiscount extends Discount
 {
+    use HasPercentage;
+
     /**
      * The rule that says if the discount should be applied.
      */
@@ -20,8 +23,14 @@ class PremiumDiscount extends Discount
      */
     public static function apply(Order $order): Order
     {
-        $order->total = $order->total * 0.95;
-
         return $order;
+    }
+
+    /**
+     * The amount of percentage that this discont remove 
+     * ex: 10% -> 10
+     */
+    public static function percentage(): int {
+        return 5;
     }
 }

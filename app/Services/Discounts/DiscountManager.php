@@ -3,6 +3,7 @@
 namespace App\Services\Discounts;
 
 use App\Models\Order;
+use App\Services\Discounts\Concerns\HasPercentage;
 
 class DiscountManager
 {
@@ -42,28 +43,30 @@ class DiscountManager
      */
     public function applyDiscounts(): self
     {
+        $percentages = 0;
         $this->order->discounts = [];
 
-        
         foreach ($this->applicableDiscounts() as $discount) {
-            if(!$this->shouldApply($discount)) return $this;
-            
             $this->order = $discount::apply($this->order);
+
+            if (in_array(HasPercentage::class, class_uses($discount))) {
+                $percentages += $discount::percentage();
+            }
 
             $this->order->discounts = [...$this->order->discounts, $discount];
         }
 
+        $this->applyPercentages($percentages);
+
         return $this;
     }
 
-    /**
-     * Apply the discounts to the order
-     */
-    public function shouldApply(string $discount): bool
+    public function applyPercentages(int $percentages)
     {
-        $cloneOrder = $this->order->replicate();
-        $modifiedOrder = $discount::apply($cloneOrder);
-        return $modifiedOrder->total >= $modifiedOrder->original_price * config('discount.max_percentage');
-    }
+        if ($percentages >= 20) {
+            $percentages = 20;
+        }
 
+        $this->order->total *= (100 - $percentages) / 100;
+    }
 }

@@ -3,9 +3,12 @@
 namespace App\Services\Discounts;
 
 use App\Models\Order;
+use App\Services\Discounts\Concerns\HasPercentage;
 
 class TotalDiscount extends Discount
 {
+    use HasPercentage;
+    
     /**
      * The rule that says if the discount should be applied.
      */
@@ -18,9 +21,15 @@ class TotalDiscount extends Discount
      * Apply the actual discount
      */
     public static function apply(Order $order): Order
-    {   
-        $order->total *= 0.9;
-        
+    {      
         return $order;
+    }
+
+    /**
+     * The amount of percentage that this discont remove 
+     * ex: 10% -> 10
+     */
+    public static function percentage(): int {
+        return 10;
     }
 }
