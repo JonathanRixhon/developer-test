@@ -7,6 +7,11 @@
     
     <fieldset class="order-form__fieldset">
         <legend class="order-form__subtitle">Product list</legend>
+        
+        @error('items')
+            <small class="field__error">{{ $message }}</small>
+        @enderror
+
         @foreach ($products as $product)
             <input type="hidden" name="items[{{ $product->id }}][product_id]" value="{{ $product->id }}" />
             <x-field.number
