@@ -73,16 +73,16 @@ class CreateCustomer extends Command
 
     private function getPassword(): string
     {
-        $password = $this->option('name')
-            ? $this->option('name')
+        $password = $this->option('password')
+            ? $this->option('password')
             : password(
                 label: 'Password',
                 placeholder: 'Ex: NOT QWERTY',
                 hint: 'Leave empty to let the app generate it',
             );
-
+            
         return $password
-            ? bcrypt($password)
-            : bcrypt(Str::random(40));
+            ? $password
+            : Str::random(40);
     }
 }

@@ -18,9 +18,9 @@ class TotalDiscount extends Discount
      * Apply the actual discount
      */
     public static function apply(Order $order): Order
-    {
-        $order->total = $order->total * 0.9;
-
+    {   
+        $order->total *= 0.9;
+        
         return $order;
     }
 }
